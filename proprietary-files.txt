@@ -63,7 +63,6 @@ vendor/firmware/marley-dsp3-aov-control.wmfw
 -vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so
 -vendor/lib/hw/android.hardware.keymaster@3.0-impl-qti.so
 -vendor/lib64/hw/android.hardware.keymaster@3.0-impl-qti.so
--vendor/lib/hw/audio.primary.msm8953.so
 -vendor/lib/hw/camera.msm8953.so
 -vendor/lib/hw/gatekeeper.msm8953.so
 -vendor/lib64/hw/gatekeeper.msm8953.so

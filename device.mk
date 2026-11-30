@@ -85,8 +85,5 @@ $(call inherit-product, $(DEVICE_PATH)/msm8953.mk)
 #Soong target hals patch to caf
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
-    hardware/qcom-caf/msm8996/display \
-    hardware/qcom-caf/msm8996/media \
-    hardware/qcom-caf/msm8996/audio \
     hardware/qcom-caf/bt/libbt-vendor \
 

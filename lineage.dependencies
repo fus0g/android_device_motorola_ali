@@ -3,12 +3,12 @@
     "remote": "github",
     "repository": "fus0g/android_vendor_motorola_ali",
     "target_path": "vendor/motorola/ali",
-    "branch": "lineage-22.2"
+    "branch": "lineage-23.2"
   },
   {
     "remote": "github",
     "repository": "fus0g/android_kernel_motorola_sdm450",
     "target_path": "kernel/motorola/sdm450",
-    "branch": "lineage-22.2"
+    "branch": "lineage-23.2"
   }
 ]

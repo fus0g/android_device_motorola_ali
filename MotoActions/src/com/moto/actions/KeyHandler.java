@@ -613,7 +613,7 @@ public class KeyHandler implements DeviceKeyHandler {
     }
 
     private void triggerVirtualKeypress(final Handler handler, final int keyCode) {
-        final InputManager im = InputManager.getInstance();
+        final InputManager im = mContext.getSystemService(InputManager.class);
         long now = SystemClock.uptimeMillis();
 
         final KeyEvent downEvent = new KeyEvent(now, now, KeyEvent.ACTION_DOWN,
