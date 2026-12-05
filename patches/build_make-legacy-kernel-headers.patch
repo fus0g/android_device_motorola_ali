@@ -1,0 +1,20 @@
+diff --git a/core/binary.mk b/core/binary.mk
+index 825d58f..73773fa 100644
+--- a/core/binary.mk
++++ b/core/binary.mk
+@@ -43,6 +43,15 @@ endif
+ 
+ my_soong_problems :=
+ 
++# ali: restored from LineageOS 22.2. The legacy msm8996 HALs still name the old
++# kernel header directory, which nothing creates any more.
++ifneq (,$(findstring $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr,$(LOCAL_C_INCLUDES) $(LOCAL_CFLAGS) $(LOCAL_ADDITIONAL_DEPENDENCIES)))
++  LOCAL_C_INCLUDES := $(patsubst $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include,,$(LOCAL_C_INCLUDES))
++  LOCAL_CFLAGS := $(patsubst -isystem $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include,,$(LOCAL_CFLAGS))
++  LOCAL_ADDITIONAL_DEPENDENCIES := $(patsubst $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr,,$(LOCAL_ADDITIONAL_DEPENDENCIES))
++  LOCAL_HEADER_LIBRARIES += generated_kernel_headers
++endif
++
+ # The following LOCAL_ variables will be modified in this file.
+ # Because the same LOCAL_ variables may be used to define modules for both 1st arch and 2nd arch,
+ # we can't modify them in place.

@@ -384,8 +384,7 @@ PRODUCT_PACKAGES += \
 
 # Vibrator
 PRODUCT_PACKAGES += \
-    android.hardware.vibrator@1.0-impl \
-    android.hardware.vibrator@1.0-service
+    android.hardware.vibrator-service.legacy
 
 # Thermal
 PRODUCT_PACKAGES += \
@@ -467,3 +466,7 @@ PRODUCT_PACKAGES += \
     rfs_msm_slpi_readonly_vendor_firmware_symlink \
     rfs_msm_slpi_readwrite_symlink \
     rfs_msm_slpi_shared_symlink
+
+# Audio HAL: nothing else pulls it in since the Moto blob entry is gone
+PRODUCT_PACKAGES += \
+    audio.primary.msm8953_32

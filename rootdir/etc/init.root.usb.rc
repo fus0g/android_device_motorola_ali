@@ -8,6 +8,13 @@
 # ConfigFS and which UDC to bind. Nothing happens on kernels that do not pass
 # androidboot.usbconfigfs.
 
+# Android 16 keeps its aconfig flag files under /metadata, and this phone has no
+# partition large enough. They are regenerated from /system on every boot, so a
+# tmpfs is enough. This has to run before the aconfigd actions in early-init.
+on early-init
+    mount tmpfs tmpfs /metadata nodev noexec nosuid mode=0771,uid=0,gid=1000,size=16m
+    restorecon /metadata
+
 # init.usb.rc resets sys.usb.configfs to 0 in "on init" and expects the device
 # to override it later. This file is imported after init.usb.rc, so an "on init"
 # action here runs after that reset.

@@ -36,8 +36,6 @@ TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a53
 BOARD_USES_QCOM_HARDWARE := true
 TARGET_BOOTLOADER_BOARD_NAME := msm8953
 TARGET_BOARD_PLATFORM := msm8953
-# LineageOS 23 dropped the msm8996 HALs; this selects the msm8953 ones
-TARGET_ENFORCES_QSSI := true
 TARGET_NO_BOOTLOADER := true
 
 # Audio
@@ -135,7 +133,7 @@ TARGET_FS_CONFIG_GEN := \
     $(COMMON_PATH)/configs/mot_aids.fs
 
 # Init
-TARGET_INIT_VENDOR_LIB := //$(COMMON_PATH):libinit_msm8953
+$(call soong_config_set,libinit,vendor_init_lib,//$(COMMON_PATH):libinit_msm8953)
 TARGET_RECOVERY_DEVICE_MODULES := libinit_msm8953
 
 # Kernel
@@ -167,6 +165,10 @@ TARGET_KERNEL_CLANG_VERSION := r416183b
 TARGET_KERNEL_CLANG_PATH := $(abspath prebuilts/clang/kernel/linux-x86/clang-r416183b)
 # 4.9 kbuild runs "ld -r" with no inputs, which lld rejects: keep GNU binutils for the kernel
 TARGET_KERNEL_LLVM_BINUTILS := false
+# Setting KERNEL_CC keeps kernel.mk from adding LD=ld.lld. Linked with lld, this
+# kernel puts orphan sections such as .bss_rtic into read-only memory and panics
+# when SELinux loads its policy.
+KERNEL_CC = CC="$(CCACHE_BIN) clang"
 
 TARGET_KERNEL_ADDITIONAL_FLAGS := \
     HOSTCFLAGS="-fuse-ld=lld -Wno-unused-command-line-argument"
@@ -236,3 +238,6 @@ WPA_SUPPLICANT_VERSION           := VER_0_8_X
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 PRODUCT_VENDOR_MOVE_ENABLED := true
 
+
+# Mount point for the tmpfs /metadata set up in rootdir/etc/init.root.usb.rc
+BOARD_ROOT_EXTRA_FOLDERS += metadata
