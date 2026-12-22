@@ -59,7 +59,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth@1.0 \
     audio.bluetooth.default \
-    android.hardware.bluetooth.audio@2.0-impl \
+    android.hardware.bluetooth.audio-impl \
     libbt-vendor \
     vendor.qti.hardware.btconfigstore@1.0.vendor
 
@@ -434,6 +434,7 @@ PRODUCT_PACKAGES += \
     libft2.vendor \
     libhidlbase_shim \
     android.hardware.keymaster@3.0.vendor \
+    android.hardware.security.keymint-service.nonsecure \
     android.hardware.power@1.2.vendor \
     android.system.net.netd@1.1.vendor \
     android.hardware.radio.config@1.0.vendor \

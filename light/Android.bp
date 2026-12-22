@@ -3,21 +3,19 @@
 //
 // Copyright (C) 2019, Harshit Jain
 //
-
+// Android 17 removed the HIDL light 2.0 interface; this is the same service on AIDL.
+// The module name and binary path stay as before so sepolicy and msm8953.mk are unchanged.
 
 cc_binary {
-    defaults: ["hidl_defaults"],
     name: "android.hardware.light@2.0-service.msm8953",
     init_rc: ["android.hardware.light@2.0-service.msm8953.rc"],
-    srcs: ["service.cpp", "Light.cpp"],
+    vintf_fragments: ["android.hardware.light-service.msm8953.xml"],
+    srcs: ["service.cpp", "Lights.cpp"],
     shared_libs: [
-	"libhardware",
-	"libhidlbase",
-	"liblog",
-	"libcutils",
-	"libutils",
-	"android.hardware.light@2.0",
+        "libbase",
+        "libbinder_ndk",
+        "android.hardware.light-V2-ndk",
     ],
-    relative_install_path : "hw",
+    relative_install_path: "hw",
     vendor: true,
 }

@@ -1,0 +1,3 @@
+# Android 17's Qualcomm legacy policy no longer defines this type, but the
+# rules in private/ and vendor/cameraserver.te still read it.
+system_restricted_prop(vendor_persist_camera_prop)

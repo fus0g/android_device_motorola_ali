@@ -1,0 +1,6 @@
+# First-stage mount fstab (installed to the boot ramdisk as /fstab.qcom).
+# Android 17 removed reading the fstab from the device tree; the bootloader of this
+# device only provides these two entries that way, so they are repeated here.
+#<src>                                                    <mnt_point> <type> <mnt_flags and options>   <fs_mgr_flags>
+/dev/block/platform/soc/7824900.sdhci/by-name/system      /system     ext4   ro,barrier=1,discard      wait,first_stage_mount
+/dev/block/platform/soc/7824900.sdhci/by-name/vendor      /vendor     ext4   ro,barrier=1,discard      wait,first_stage_mount

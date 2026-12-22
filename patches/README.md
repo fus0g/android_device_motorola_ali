@@ -14,3 +14,15 @@
 The zip's update-binary needs a newer kernel than TWRP runs (3.18). Replace
 `META-INF/com/google/android/update-binary` with the one from a LineageOS 22.2
 zip before sideloading.
+
+## Android 17 (lineage-24.2) extras
+- The 4.9 kernel needs an aarch64 gcc prefix (A17 manifest no longer has it). Clone:
+  `git clone --depth 1 -b android-12.0.0_r1 https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9 prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9`
+  (BoardConfigCommon.mk sets KERNEL_CROSS_COMPILE to it).
+- patches/connectivity-netbpfload-kernel-gates.patch for packages/modules/Connectivity
+  (netbpfload kernel gates warn only, 5.4 netd stats programs accepted, local-net and
+  loopback ringbuf consumers skipped when the 5.10-only maps are missing).
+- patches/libmeminfo-gpumem-no-abort.patch for system/memory/libmeminfo (gpuMem BPF map is
+  absent on 4.9; return false instead of abort() in system_server).
+- patches/qcom_power-no-displayconfig-v12.patch for vendor/qcom/opensource/power.
+- The kernel (branch lineage-24.2) reports uname 5.4.302 to bpfloader/netbpfload/netd only.

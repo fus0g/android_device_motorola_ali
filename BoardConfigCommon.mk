@@ -165,13 +165,24 @@ TARGET_KERNEL_CLANG_VERSION := r416183b
 TARGET_KERNEL_CLANG_PATH := $(abspath prebuilts/clang/kernel/linux-x86/clang-r416183b)
 # 4.9 kbuild runs "ld -r" with no inputs, which lld rejects: keep GNU binutils for the kernel
 TARGET_KERNEL_LLVM_BINUTILS := false
+# Android 17 dropped the aarch64 gcc prebuilt from the manifest and no longer sets a cross
+# prefix; without it clang has no --target. Clone android-12.0.0_r1 of
+# platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9 (see patches/README.md).
+KERNEL_CROSS_COMPILE := CROSS_COMPILE=$(abspath prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9)/bin/aarch64-linux-android-
 # Setting KERNEL_CC keeps kernel.mk from adding LD=ld.lld. Linked with lld, this
 # kernel puts orphan sections such as .bss_rtic into read-only memory and panics
 # when SELinux loads its policy.
 KERNEL_CC = CC="$(CCACHE_BIN) clang"
 
+# LineageOS 24 no longer sets the host tools for the kernel build, and a 4.9
+# kernel falls back to a gcc that is not installed. Same as lineage-23.2 did.
 TARGET_KERNEL_ADDITIONAL_FLAGS := \
-    HOSTCFLAGS="-fuse-ld=lld -Wno-unused-command-line-argument"
+    HOSTAR=$(TARGET_KERNEL_CLANG_PATH)/bin/llvm-ar \
+    HOSTCC=$(TARGET_KERNEL_CLANG_PATH)/bin/clang \
+    HOSTCXX=$(TARGET_KERNEL_CLANG_PATH)/bin/clang++ \
+    HOSTLD=$(TARGET_KERNEL_CLANG_PATH)/bin/ld.lld \
+    HOSTCFLAGS="-fuse-ld=lld -Wno-unused-command-line-argument" \
+    HOSTLDFLAGS="-fuse-ld=lld"
 
 # Lights
 TARGET_PROVIDES_LIBLIGHT := true
@@ -219,6 +230,8 @@ BOARD_ROOT_EXTRA_FOLDERS := persist
 
 # SELinux
 include device/qcom/sepolicy-legacy-um/SEPolicy.mk
+# A17 platform sepolicy dropped /dev/ion labelling and allow rules; lineage keeps them here
+include device/lineage/sepolicy/libion/sepolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/public
@@ -241,3 +254,6 @@ PRODUCT_VENDOR_MOVE_ENABLED := true
 
 # Mount point for the tmpfs /metadata set up in rootdir/etc/init.root.usb.rc
 BOARD_ROOT_EXTRA_FOLDERS += metadata
+
+# A17 vendor libui requires gralloc4 for API level >= 36; the msm8953 vendor only has gralloc 2.0
+$(call soong_config_set_bool,libui,legacy_gralloc,true)
