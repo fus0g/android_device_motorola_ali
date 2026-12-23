@@ -1,0 +1,11 @@
+diff --git a/rild/rild.rc b/rild/rild.rc
+index f6beb54..7ac476e 100644
+--- a/rild/rild.rc
++++ b/rild/rild.rc
+@@ -1,5 +1,6 @@
+ service vendor.ril-daemon /vendor/bin/hw/rild
+     class main
++    disabled
+     user radio
+     group radio cache inet misc audio log readproc wakelock
+     capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW

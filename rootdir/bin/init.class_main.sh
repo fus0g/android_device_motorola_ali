@@ -85,6 +85,10 @@ case "$baseband" in
         qcrild_status=false
     fi
 
+    # ali: always use qcrild. Android 17 telephony needs IRadio HAL >= 1.4, which only
+    # qcrild provides (the AOSP-based rild only registers 1.0/1.1). ver_info.txt is absent here,
+    # which made the script pick rild.
+    qcrild_status=true
     if [ "$qcrild_status" = "true" ]; then
         # Make sure both rild, qcrild are not running at same time.
         # This is possible with vanilla aosp system image.

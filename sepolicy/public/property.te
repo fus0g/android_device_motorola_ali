@@ -1,3 +1,10 @@
 # Android 17's Qualcomm legacy policy no longer defines this type, but the
 # rules in private/ and vendor/cameraserver.te still read it.
 system_restricted_prop(vendor_persist_camera_prop)
+
+# Vendor properties that vendor_init sets from build.prop but which used to fall back to
+# default_prop/radio_prop/bluetooth_prop (vendor_init may not set those).
+vendor_public_prop(vendor_qc_sdk_prop)
+vendor_public_prop(vendor_bt_hfp_prop)
+vendor_public_prop(vendor_ril_cfg_prop)
+vendor_public_prop(vendor_data_cfg_prop)

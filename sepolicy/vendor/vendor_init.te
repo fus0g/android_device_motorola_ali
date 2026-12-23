@@ -31,3 +31,10 @@ set_prop(vendor_init, vendor_freq_prop)
 set_prop(vendor_init, hwrev_prop)
 set_prop(vendor_init, vendor_rild_libpath_prop)
 get_prop(vendor_init, persist_debug_prop)
+
+# A17 denials: properties from vendor build.prop
+set_prop(vendor_init, vendor_qc_sdk_prop)
+set_prop(vendor_init, vendor_bt_hfp_prop)
+set_prop(vendor_init, vendor_ril_cfg_prop)
+set_prop(vendor_init, vendor_data_cfg_prop)
+set_prop(vendor_init, vendor_persist_dpm_prop)

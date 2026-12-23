@@ -39,3 +39,17 @@ ro.vendor.fm.              u:object_r:vendor_fm_prop:s0
 persist.vendor.camera.     u:object_r:camera_prop:s0
 
 rild.libpath                    u:object_r:vendor_rild_libpath_prop:s0
+
+ro.qc.sdk.audio.ssr            u:object_r:vendor_qc_sdk_prop:s0
+ro.qc.sdk.audio.fluencetype    u:object_r:vendor_qc_sdk_prop:s0
+ro.bluetooth.hfp.ver           u:object_r:vendor_bt_hfp_prop:s0
+bluetooth.hfp.client           u:object_r:vendor_bt_hfp_prop:s0
+persist.radio.schd.cache       u:object_r:vendor_ril_cfg_prop:s0
+persist.radio.rat_on           u:object_r:vendor_ril_cfg_prop:s0
+persist.radio.data_ltd_sys_ind u:object_r:vendor_ril_cfg_prop:s0
+persist.radio.pb.min.match         u:object_r:vendor_ril_cfg_prop:s0
+persist.radio.fi_supported         u:object_r:vendor_ril_cfg_prop:s0
+persist.radio.data_con_rprt        u:object_r:vendor_ril_cfg_prop:s0
+persist.radio.calls.on.ims         u:object_r:vendor_ril_cfg_prop:s0
+persist.radio.aosp_usr_pref_sel    u:object_r:vendor_ril_cfg_prop:s0
+persist.data.netmgrd.qos.enable    u:object_r:vendor_data_cfg_prop:s0

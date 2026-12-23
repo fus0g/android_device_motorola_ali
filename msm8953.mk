@@ -26,6 +26,7 @@ COMMON_PATH := device/motorola/ali
 # (the Soong namespace for this directory is added from BoardConfig.mk/device.mk)
 
 PRODUCT_DEXPREOPT_SPEED_APPS += \
+    LineageSetupWizard \
     Settings \
     SystemUI
 
@@ -434,7 +435,6 @@ PRODUCT_PACKAGES += \
     libft2.vendor \
     libhidlbase_shim \
     android.hardware.keymaster@3.0.vendor \
-    android.hardware.security.keymint-service.nonsecure \
     android.hardware.power@1.2.vendor \
     android.system.net.netd@1.1.vendor \
     android.hardware.radio.config@1.0.vendor \

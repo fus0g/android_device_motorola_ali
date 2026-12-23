@@ -114,4 +114,3 @@
 /dev/isdbt                                               u:object_r:isdbt_device:s0
 
 # software KeyMint (the modem partition has no keymaster TA, QSEECom_start_app fails)
-/(vendor|system/vendor)/bin/hw/android\.hardware\.security\.keymint-service\.nonsecure u:object_r:hal_keymint_default_exec:s0
