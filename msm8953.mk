@@ -471,3 +471,19 @@ PRODUCT_PACKAGES += \
 # Audio HAL: nothing else pulls it in since the Moto blob entry is gone
 PRODUCT_PACKAGES += \
     audio.primary.msm8953_32
+
+# Bluetooth: Android 17 enables profiles only through these properties (default false
+# except GATT/ASHA), so without them nothing but GATT starts and paired devices cannot connect.
+PRODUCT_PRODUCT_PROPERTIES += \
+    bluetooth.profile.a2dp.source.enabled=true \
+    bluetooth.profile.avrcp.target.enabled=true \
+    bluetooth.profile.bas.client.enabled=true \
+    bluetooth.profile.hfp.ag.enabled=true \
+    bluetooth.profile.hid.device.enabled=true \
+    bluetooth.profile.hid.host.enabled=true \
+    bluetooth.profile.map.server.enabled=true \
+    bluetooth.profile.opp.enabled=true \
+    bluetooth.profile.pan.nap.enabled=true \
+    bluetooth.profile.pan.panu.enabled=true \
+    bluetooth.profile.pbap.server.enabled=true \
+    bluetooth.profile.sap.server.enabled=true
