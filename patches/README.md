@@ -24,5 +24,11 @@ zip before sideloading.
   loopback ringbuf consumers skipped when the 5.10-only maps are missing).
 - patches/libmeminfo-gpumem-no-abort.patch for system/memory/libmeminfo (gpuMem BPF map is
   absent on 4.9; return false instead of abort() in system_server).
+- patches/wifi-hal-static-chip-modes.patch for hardware/interfaces (wifi HAL keeps its static chip
+  modes; the driver's dynamic matrix renamed the mode to 3 and the framework's cached chip info
+  then failed configureChip after the next HAL start).
+- patches/hidl-allow-displayservice.patch (system/tools/hidl) and
+  patches/frameworks-displayservice-hidl.patch (frameworks/hardware/interfaces): restore
+  android.frameworks.displayservice@1.0, which the camera HAL blob camera.msm8953.so needs.
 - patches/qcom_power-no-displayconfig-v12.patch for vendor/qcom/opensource/power.
 - The kernel (branch lineage-24.2) reports uname 5.4.302 to bpfloader/netbpfload/netd only.

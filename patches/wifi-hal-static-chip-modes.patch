@@ -1,0 +1,16 @@
+diff --git a/wifi/aidl/default/wifi.cpp b/wifi/aidl/default/wifi.cpp
+index 12017b6..0a2bab7 100644
+--- a/wifi/aidl/default/wifi.cpp
++++ b/wifi/aidl/default/wifi.cpp
+@@ -274,7 +274,10 @@ ndk::ScopedAStatus Wifi::startInternal() {
+             chips_.push_back(
+                     WifiChip::create(chipId, chipId == kPrimaryChipId, hal, mode_controller_,
+                                      std::make_shared<iface_util::WifiIfaceUtil>(iface_tool_, hal),
+-                                     feature_flags_, on_subsystem_restart_callback, false));
++                                     feature_flags_, on_subsystem_restart_callback,
++                                     /* ali: keep static chip modes; the driver's dynamic matrix
++                                        would rename the mode and invalidate the framework's
++                                        cached static chip info on the next HAL start */ true));
+             chipId++;
+         }
+         run_state_ = RunState::STARTED;
